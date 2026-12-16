@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мої улюблені фільми</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* Загальні налаштування та плавний скрол */
+    :root {
+      --bg-dark: #0b0e14;
+      --bg-card: #151b26;
+      --bg-card-hover: #1c2433;
+      --accent-gold: #f59e0b;
+      --accent-blue: #38bdf8;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Шапка сайту та якірна навігація */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(11, 14, 20, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 18px 5%;
+    }
+
+    .header-content {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo i {
+      color: var(--accent-gold);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      transition: color 0.25s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent-gold);
+    }
+
+    /* Головний банер (Hero) */
+    .hero {
+      padding: 80px 5% 60px;
+      text-align: center;
+      background: radial-gradient(circle at top center, rgba(245, 158, 11, 0.12), transparent 65%);
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 5vw, 58px);
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: 18px;
+    }
+
+    /* Основний контейнер та секції жанрів */
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 5% 80px;
+    }
+
+    section {
+      padding-top: 85px;
+      margin-bottom: 40px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 14px;
+    }
+
+    .section-header i {
+      font-size: 24px;
+      color: var(--accent-gold);
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+    }
+
+    /* Flexbox-контейнер для адаптивних карток */
+    .movies-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+    }
+
+    .movie-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+      flex: 1 1 300px;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    }
+
+    .movie-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+      background-color: var(--bg-card-hover);
+    }
+
+    /* Контейнер для обкладинки фільму 2:3 */
+    .poster-box {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      position: relative;
+      overflow: hidden;
+      background-color: #0f172a;
+    }
+
+    .poster-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .movie-card:hover .poster-box img {
+      transform: scale(1.04);
+    }
+
+    .poster-scifi {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    }
+
+    .poster-action {
+      background: linear-gradient(135deg, #27100c 0%, #9a3412 100%);
+    }
+
+    .poster-comedy {
+      background: linear-gradient(135deg, #1e1b4b 0%, #6d28d9 100%);
+    }
+
+    .poster-drama {
+      background: linear-gradient(135deg, #14261c 0%, #065f46 100%);
+    }
+
+    .rating-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 2;
+      background-color: rgba(11, 14, 20, 0.85);
+      backdrop-filter: blur(4px);
+      color: var(--accent-gold);
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .card-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--accent-blue);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .card-body h3 {
+      font-size: 21px;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .card-body p {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Підвал та кнопка повернення нагору */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 36px 5%;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .back-to-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding: 10px 20px;
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      text-decoration: none;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      font-weight: 600;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .back-to-top:hover {
+      background-color: var(--accent-gold);
+      color: var(--bg-dark);
+    }
+  </style>
+</head>
+<body id="top">
+
+  <header>
+    <div class="header-content">
+      <a href="#top" class="logo">
+        <i class="fa-solid fa-film"></i>
+        <span>КіноКолекція</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#scifi">Фантастика</a></li>
+          <li><a href="#action">Екшн</a></li>
+          <li><a href="#comedy">Комедія</a></li>
+          <li><a href="#drama">Драма</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h1>Мої улюблені фільми</h1>
+    <p>Персональна добірка культових кіношедеврів різних жанрів, що надихають, дивують та залишаються в пам'яті назавжди.</p>
+  </div>
+
+  <main>
+    <!-- Секція 1: Фантастика -->
+    <section id="scifi">
+      <div class="section-header">
+        <i class="fa-solid fa-rocket"></i>
+        <h2>Фантастика</h2>
+      </div>
+      <div class="movies-container">
+        <article class="movie-card">
+          <div class="poster-box poster-scifi">
+            <span class="rating-badge"><i class="fa-solid fa-star"></i> 8.7</span>
+            <img src="https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg" alt="Обкладинка фільму Матриця">
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span>1999</span>
+              <span>Сестри Вачовскі</span>
+            </div>
+            <h3>Матриця</h3>
+            <p>Хакер Нео дізнається шокуючу правду: звичний світ навколо — це віртуальна симуляція, створена машинами для контролю над людством.</p>
+          </div>
+        </article>
+
+        <article class="movie-card">
+          <div class="poster-box poster-scifi">
+            <span class="rating-badge"><i class="fa-solid fa-star"></i> 8.5</span>
+            <img src="https://image.tmdb.org/t/p/w500/fNOH9f1aA7XRTzl1sAOx9iF553Q.jpg" alt="Обкладинка фільму Назад у майбутнє">
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span>1985</span>
+              <span>Роберт Земекіс</span>
+            </div>
+            <h3>Назад у майбутнє</h3>
+            <p>Підліток Марті Макфлай випадково потрапляє на машині часу в 1955 рік і мусить поєднати своїх батьків, щоб врятувати власне майбутнє.</p>
+          </div>
+        </article>
+
+        <article class="movie-card">
+          <div class="poster-box poster-scifi">
+            <span class="rating-badge"><i class="fa-solid fa-star"></i> 8.7</span>
+            <img src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" alt="Обкладинка фільму Інтерстеллар">
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span>2014</span>
+              <span>Крістофер Нолан</span>
+            </div>
+            <h3>Інтерстеллар</h3>
+            <p>Епічна космічна подорож крізь кротовину в пошуках нової домівки для людства, де час і гравітація випробовують силу любові.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Секція 2: Екшн -->
+    <section id="action">
+      <div class="section-header">
+        <i class="fa-solid fa-bolt"></i>
+        <h2>Екшн</h2>
+      </div>
+      <div class="movies-container">
+        <article class="movie-card">
+          <div class="poster-box poster-action">
+            <span class="rating-badge"><i class="fa-solid fa-star"></i> 9.0</span>
+            <img src="https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg" alt="Обкладинка фільму Темний лицар">
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span>2008</span>
+              <span>Крістофер Нолан</span>
+            </div>
+            <h3>Темний лицар</h3>
+            <p>Бетмен стикається з хаосом, який сіє геніальний злочинець Джокер, змушуючи героя переосмислити межі справедливості.</p>
+          </div>
+        </article>
+
+        <article class="movie-card">
+          <div class="poster-box poster-action">
+            <span class="rating-badge"><i class="fa-solid fa-star"></i> 8.8</span>
+            <img src="https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg" alt="Обкладинка фільму Початок">
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span>2010</span>
+              <span>Крістофер Нолан</span>
+            </div>
+            <h3>Початок</h3>
+            <p>Команда промислових шпигунів проникає у підсвідомість через багаторівневі сни, щоб вживити ідею в розум спадкоємця імперії.</p>
+          </div>
+        </article>
+
+        <article class="movie-card">
+          <div class="poster-box poster-action">
+            <span class="rating-badge"><i class="fa-solid fa-star"></i> 8.6</span>
+            <img src="https://image.tmdb.org/t/p/w500/5M0j0B18abtBI5gi2RhfjjurTqb.jpg" alt="Обкладинка фільму Термінатор 2: Судний день">
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span>1991</span>
+              <span>Джеймс Кемерон</span>
+            </div>
+            <h3>Термінатор 2: Судний день</h3>
+            <p>Перепрограмований кіборг із майбутнього захищає юного Джона Коннора від майже невразливого робота з рідкого металу.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Секція 3: Комедія -->
+    <section id="comedy">
+      <div class="section-header">
+        <i class="fa-solid fa-masks-theater"></i>
+        <h2>Комедія</h2>
+      </div>
+      <div class="movies-container">
+        <article class="movie-card">
+          <div class="poster-box poster-comedy">
+            <span class="rating-badge"><i class="fa-solid fa-star"></i> 8.2</span>
+            <img src="https://image.tmdb.org/t/p/w500/vuza0WqY239yBXOadKlGwJsZJFE.jpg" alt="Обкладинка фільму Шоу Трумена">
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span>1998</span>
+              <span>Пітер Вір</span>
+            </div>
+            <h3>Шоу Трумена</h3>
+            <p>Звичайний страховий агент раптом починає підозрювати, що все його життя — це цілодобове реаліті-шоу у величезній студії.</p>
+          </div>
+        </article>
+
+        <article class="movie-card">
+          <div class="poster-box poster-comedy">
+            <span class="rating-badge"><i class="fa-solid fa-star"></i> 7.7</span>
+            <img src="https://image.tmdb.org/t/p/w500/9wSbe4CwObACCQvaUVhWQyLR5Vz.jpg" alt="Обкладинка фільму Сам удома">
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span>1990</span>
+              <span>Кріс Коламбус</span>
+            </div>
+            <h3>Сам удома</h3>
+            <p>Восьмирічний Кевін випадково залишається один у великому будинку на Різдво і влаштовує винахідливу оборону проти двох грабіжників.</p>
+          </div>
+        </article>
+
+        <article class="movie-card">
+          <div class="poster-box poster-comedy">
+            <span class="rating-badge"><i class="fa-solid fa-star"></i> 8.5</span>
+            <img src="https://image.tmdb.org/t/p/w500/1QU7HKgsQbGpzsJbJK4pAVQV9F5.jpg" alt="Обкладинка фільму 1+1">
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span>2011</span>
+              <span>Олів'є Накаш</span>
+            </div>
+            <h3>1+1 (Недоторканні)</h3>
+            <p>Зворушлива та сповнена гумору історія дружби паралізованого аристократа та його життєрадісного помічника з передмістя Парижа.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Секція 4: Драма -->
+    <section id="drama">
+      <div class="section-header">
+        <i class="fa-solid fa-award"></i>
+        <h2>Драма</h2>
+      </div>
+      <div class="movies-container">
+        <article class="movie-card">
+          <div class="poster-box poster-drama">
+            <span class="rating-badge"><i class="fa-solid fa-star"></i> 9.3</span>
+            <img src="https://image.tmdb.org/t/p/w500/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg" alt="Обкладинка фільму Втеча з Шоушенка">
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span>1994</span>
+              <span>Френк Дарабонт</span>
+            </div>
+            <h3>Втеча з Шоушенка</h3>
+            <p>Історія незламної надії банкіра Енді Дюфрейна, який засуджений до довічного ув'язнення, але не втрачає віри у свободу.</p>
+          </div>
+        </article>
+
+        <article class="movie-card">
+          <div class="poster-box poster-drama">
+            <span class="rating-badge"><i class="fa-solid fa-star"></i> 8.8</span>
+            <img src="https://image.tmdb.org/t/p/w500/arw2vcBveWOVZr6pxd9XTd1TdQa.jpg" alt="Обкладинка фільму Форрест Ґамп">
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span>1994</span>
+              <span>Роберт Земекіс</span>
+            </div>
+            <h3>Форрест Ґамп</h3>
+            <p>Добродушний чоловік із великим серцем стає мимовільним свідком та учасником ключових подій історії США ХХ століття.</p>
+          </div>
+        </article>
+
+        <article class="movie-card">
+          <div class="poster-box poster-drama">
+            <span class="rating-badge"><i class="fa-solid fa-star"></i> 7.9</span>
+            <img src="https://image.tmdb.org/t/p/w500/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg" alt="Обкладинка фільму Титанік">
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span>1997</span>
+              <span>Джеймс Кемерон</span>
+            </div>
+            <h3>Титанік</h3>
+            <p>Історія кохання бідного художника Джека та аристократки Рози на борту легендарного лайнера під час його першого й останнього рейсу.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#top" class="back-to-top">
+      <i class="fa-solid fa-arrow-up"></i>
+      <span>Нагору</span>
+    </a>
+    <p>Мої улюблені фільми</p>
+  </footer>
+
+</body>
+</html>
